@@ -1,4 +1,4 @@
-name: Build VocaFlow Android (AAB & APK)
+name: Build VocaFlow Android (APK & AAB)
 on:
   workflow_dispatch:
   push:
@@ -48,16 +48,20 @@ jobs:
           fi
       - name: Build Debug APK
         run: gradle assembleDebug
-      - name: Build Release AAB (Play Store)
+      - name: Build Signed Release APK & AAB
         env:
           KEYSTORE_FILE: ${{ steps.keystore.outputs.has_keystore == 'true' && format('{0}/vocaflow-release.jks', github.workspace) || '' }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle bundleRelease
+        run: gradle assembleRelease bundleRelease
       - name: Cleanup Keystore
         if: always()
         run: rm -f "${{ github.workspace }}/vocaflow-release.jks"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VocaFlow-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
       - uses: actions/upload-artifact@v4
         with:
           name: VocaFlow-debug-apk
