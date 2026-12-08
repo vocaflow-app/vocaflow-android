@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+ android:padding="14dp" android:background="@drawable/widget_bg">
+ <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VOCAFLOW  ·  A2"
+  android:textColor="#CFC4FF" android:textSize="10sp" android:letterSpacing="0.12" android:textStyle="bold"/>
+ <TextView android:id="@+id/word" android:layout_width="match_parent" android:layout_height="wrap_content"
+  android:layout_marginTop="7dp" android:text="Discover" android:textColor="#FFFFFF" android:textSize="23sp"
+  android:textStyle="bold" android:maxLines="1"/>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+  android:gravity="center_vertical" android:orientation="horizontal">
+  <TextView android:id="@+id/meaning" android:layout_width="0dp" android:layout_height="wrap_content"
+   android:layout_weight="1" android:text="keşfetmek" android:textColor="#E7E1FF" android:textSize="14sp" android:maxLines="2"/>
+  <TextView android:id="@+id/speak" android:layout_width="42dp" android:layout_height="42dp"
+   android:gravity="center" android:text="🔊" android:textSize="20sp" android:background="#493A78"/>
+ </LinearLayout>
+ <TextView android:id="@+id/foot" android:layout_width="match_parent" android:layout_height="wrap_content"
+  android:text="Saatin kelimesi" android:textColor="#B8ACDF" android:textSize="10sp"/>
+</LinearLayout>
