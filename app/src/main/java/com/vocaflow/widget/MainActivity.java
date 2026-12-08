@@ -21,7 +21,8 @@ import java.util.Locale;
 
 public class MainActivity extends Activity {
 
-    private static final String BASE_URL = "https://vocaflow-app.github.io/vocaflow/";
+    private static final String BASE_URL = "https://vocaflow-app.github.io/";
+
     private static final String ALLOWED_HOST = "vocaflow-app.github.io";
 
     private WebView webView;
