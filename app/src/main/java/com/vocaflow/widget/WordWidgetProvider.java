@@ -14,7 +14,8 @@ public class WordWidgetProvider extends AppWidgetProvider {
     static final String ACTION_NEXT_WORD = "com.vocaflow.widget.ACTION_NEXT_WORD";
     private static final String PREFS_NAME = "vocaflow_widget_prefs";
     private static final String KEY_OFFSET = "manual_offset";
-    private static final String WEB_BASE_URL = "https://vocaflow-app.github.io/vocaflow/";
+    private static final String WEB_BASE_URL = "https://vocaflow-app.github.io/";
+
 
     static int getOffset(Context c) {
         return c.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getInt(KEY_OFFSET, 0);
